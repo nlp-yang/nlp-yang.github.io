@@ -84,8 +84,8 @@ nav a[aria-current]::after { content: ""; position: absolute; inset: auto 0 -1px
   align-items: center;
 }
 .identity { align-self: end }
-h1 { font-size: clamp(4rem,7.1vw,5.8rem); font-weight: 485; letter-spacing: -.057em; word-spacing: .04em; line-height: 1 }
-h1 span { font: 400 .39em/1.1 "Songti SC","STSong","SimSun","Noto Serif CJK SC",serif; color: var(--accent); vertical-align: .11em; letter-spacing: .035em; white-space: nowrap; margin-left: .2em }
+h1 { font-size: clamp(3.25rem,5.1vw,4rem); font-weight: 485; letter-spacing: -.05em; word-spacing: .04em; line-height: 1 }
+h1 span { font: 400 clamp(1.56rem,2.77vw,2.25rem)/1.1 "Songti SC","STSong","SimSun","Noto Serif CJK SC",serif; color: var(--accent); vertical-align: .11em; letter-spacing: .035em; white-space: nowrap; margin-left: .2em }
 .position { font-size: 1.07rem; letter-spacing: -.022em; line-height: 1.5; margin-top: .32rem; text-wrap: balance }
 .position strong { font-weight: 560; color: var(--accent) }
 .position strong > span:not(.delimiter) { display: inline-block }
@@ -151,7 +151,7 @@ h1 span { font: 400 .39em/1.1 "Songti SC","STSong","SimSun","Noto Serif CJK SC",
 .papers li:not([hidden]) ~ li { border-top: 1px solid var(--line) }
 .venue { display: flex; flex-direction: column; gap: .12rem; font-size: .9rem; font-weight: 500; color: var(--muted) }
 .venue span { font-weight: 600; color: var(--accent) }
-.papers h3 { font: 555 1.45rem/1.23 var(--serif); letter-spacing: -.025em; text-wrap: pretty }
+.papers h3 { font: 555 1.1875rem/1.35 var(--serif); letter-spacing: -.015em; text-wrap: pretty }
 .papers h3 a { color: var(--ink) }
 .papers p { margin-top: .32rem; font-size: .91rem; color: var(--muted); text-wrap: pretty }
 .resources { display: flex; gap: 0 1.25rem; align-items: center; flex-wrap: wrap; margin-top: .25rem }
@@ -202,8 +202,8 @@ footer > a { font-size: .86rem }
   .theme .icon { width: 18px; height: 18px }
   .profile { grid-template-columns: min(27%,135px) 1fr; gap: 1.15rem 4.5%; padding: 1.7rem 0 1.4rem }
   .identity { align-self: center }
-  h1 { font-size: clamp(2.22rem,10.65vw,3.7rem) }
-  h1 span { font-size: .45em; margin-left: .04em }
+  h1 { font-size: clamp(2rem,9.25vw,3rem) }
+  h1 span { font-size: clamp(.98rem,4.79vw,1.665rem); margin-left: .04em }
   .position { font-size: clamp(.815rem,3.65vw,.96rem); margin-top: .5rem }
   .position strong > span:not(.delimiter) { display: block }
   .position .delimiter { font-size: 0; position: absolute }
@@ -222,7 +222,7 @@ footer > a { font-size: .86rem }
   .search, .search input { width: 100% }
   .search input { font-size: 1rem }
   .papers li { grid-template-columns: 1fr; gap: .4rem; padding: 1.1rem 0 .9rem }
-  .papers h3 { font-size: 1.28rem }
+  .papers h3 { font-size: 1.125rem }
   .venue { flex-direction: row; gap: .45rem; font-size: .84rem }
   footer { margin-top: 2.25rem; font-size: .8rem }
   footer span { margin-inline: .2rem }
@@ -243,7 +243,7 @@ footer > a { font-size: .86rem }
 @media (max-width: 365px) {
   .wrap { width: calc(100% - 2rem) }
   nav { gap: .56rem }
-  .identity h1 { font-size: 2.17rem }
+  h1 span { font-size: .98rem }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth }
