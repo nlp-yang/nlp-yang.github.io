@@ -312,17 +312,18 @@
     <a href="#top">Back to top <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V3M5 10l7-7 7 7"/></svg></a>
   </footer>
   <script src="./assets/js/home.js"></script>
-  <!-- Preserve the original site's analytics only on the live GitHub Pages domain. -->
+  <!-- Start Clicky only when the network and browser both allow analytics. -->
   <script>
-    if (location.hostname === 'nlp-yang.github.io') {
+    window.addEventListener('yl:analytics-allowed', () => {
+      if (location.hostname !== 'nlp-yang.github.io') return;
       window.clicky_site_ids = window.clicky_site_ids || [];
       window.clicky_site_ids.push(101341821);
       const analytics = document.createElement('script');
       analytics.async = true;
       analytics.src = 'https://static.getclicky.com/js';
       document.head.append(analytics);
-    }
+    }, { once: true });
   </script>
-  <script defer data-home-insights crossorigin="anonymous" referrerpolicy="no-referrer" src="https://yang-homepage-insights.nlp-yang.workers.dev/track.js"></script>
+  <script defer data-home-insights crossorigin="anonymous" referrerpolicy="no-referrer" src="https://yang-homepage-insights.nlp-yang.workers.dev/track.js?v=2"></script>
 </body>
 </html>
