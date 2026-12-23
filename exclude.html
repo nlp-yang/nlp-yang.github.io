@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>主页统计偏好 · Yang Liu</title>
+  <style>
+    :root{font:16px/1.65 system-ui,sans-serif;color:#292622;background:#f8f6f1}
+    body{display:grid;place-content:center;min-height:100svh;margin:0}
+    main{background:#fffefa;border:1px solid #e7e2d9;border-radius:18px;padding:clamp(20px,6vw,36px);width:min(88vw,450px);box-sizing:border-box}
+    small{color:#9b4025;letter-spacing:.12em;font-weight:650}
+    h1{font-size:1.4rem;margin:18px 0 8px;line-height:1.4}
+    p{color:#645c54;font-size:.925rem;margin:0 0 24px}
+    a,button{font:inherit;font-size:.9rem;text-decoration:none;border-radius:7px;padding:10px 15px}
+    a{display:inline-block;background:#903921;color:white}
+    button{background:transparent;cursor:pointer;border:0;color:#794027;margin-left:4px}
+    button:hover{text-decoration:underline}
+  </style>
+</head>
+<body>
+  <main>
+    <small>YANG LIU / ANALYTICS</small>
+    <div role="status">
+      <h1 id="status">正在设置统计偏好…</h1>
+      <p id="detail">请在访问主页时使用的浏览器中打开此页。</p>
+    </div>
+    <a href="/">返回主页</a>
+    <button type="button" hidden>撤销排除</button>
+    <noscript>请启用 JavaScript 后重试。</noscript>
+  </main>
+  <script>
+    const title = document.querySelector('#status');
+    const detail = document.querySelector('#detail');
+    const toggle = document.querySelector('button');
+    const key = 'yl-analytics-disabled';
+    function applyPreference(exclude) {
+      try {
+        if (window.top !== window.self) throw new Error();
+        if (exclude) localStorage.setItem(key, '1');
+        else localStorage.removeItem(key);
+        if ((localStorage.getItem(key) === '1') !== exclude) throw new Error();
+        title.textContent = exclude ? '已排除此浏览器的访问' : '已撤销此浏览器的排除';
+        detail.textContent = exclude
+          ? '使用此浏览器访问主页和点击链接时，主页统计和 Clicky 都不会计数。切换 Wi-Fi 或移动网络后依然有效。清除网站数据后，请重新打开此链接。'
+          : '返回主页后，将根据当前网络和浏览器的隐私设置决定是否统计。';
+        toggle.textContent = exclude ? '撤销排除' : '排除此浏览器';
+        toggle.onclick = () => applyPreference(!exclude);
+        toggle.hidden = false;
+      } catch {
+        title.textContent = '未能保存设置';
+        detail.textContent = '请用普通浏览器窗口打开此页面，并允许本网站保存本地数据。';
+        toggle.hidden = true;
+      }
+    }
+    applyPreference(true);
+  </script>
+</body>
+</html>
